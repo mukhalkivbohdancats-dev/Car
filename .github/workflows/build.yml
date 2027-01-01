@@ -1,0 +1,45 @@
+name: Build APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check files
+        run: |
+          for f in car.glb web/index.html web/game.js android/AndroidManifest.xml android/MainActivity.java; do
+            test -f "$f" || { echo "::error::Немає файлу $f"; exit 1; }
+          done
+      - name: Build game
+        run: |
+          mkdir -p build/assets
+          cp car.glb web/index.html build/assets/
+          npm install --no-save --no-audit --no-fund three@0.169.0 esbuild@0.24.0
+          npx esbuild web/game.js --bundle --minify --target=es2019 --outfile=build/assets/game.js
+      - name: Build APK
+        env:
+          KEY: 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
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          JAR="$ANDROID_HOME/platforms/android-34/android.jar"
+          mkdir -p build/classes
+          "$BT/aapt2" link -o build/app.apk -I "$JAR" --manifest android/AndroidManifest.xml -A build/assets \
+            --min-sdk-version 24 --target-sdk-version 34 \
+            --version-code "$GITHUB_RUN_NUMBER" --version-name "1.$GITHUB_RUN_NUMBER"
+          javac -source 8 -target 8 -classpath "$JAR" -d build/classes android/MainActivity.java
+          "$BT/d8" --min-api 24 --lib "$JAR" --output build $(find build/classes -name '*.class')
+          (cd build && zip -q app.apk classes.dex)
+          "$BT/zipalign" -f -p 4 build/app.apk build/aligned.apk
+          echo "$KEY" | base64 -d > build/key.p12
+          "$BT/apksigner" sign --ks build/key.p12 --ks-pass pass:android --out car.apk build/aligned.apk
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$GITHUB_RUN_NUMBER" car.apk --title "Car v$GITHUB_RUN_NUMBER" --notes "car.apk"
