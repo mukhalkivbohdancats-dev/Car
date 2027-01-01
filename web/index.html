@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#222;touch-action:none;user-select:none;-webkit-user-select:none;font-family:sans-serif}
+canvas{display:block}
+.b{position:fixed;width:88px;height:88px;border-radius:50%;background:#0007;border:2px solid #fffa;color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center}
+.on{background:#fff7}
+.t{position:fixed;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;font-size:26px}
+</style>
+<div class="b" data-k="cam" style="top:12px;left:12px;width:64px;height:64px;font-size:28px">👁</div>
+<div class="b" data-k="l" style="left:20px;bottom:24px">◀</div>
+<div class="b" data-k="r" style="left:128px;bottom:24px">▶</div>
+<div class="b" data-k="f" style="right:24px;bottom:124px">▲</div>
+<div class="b" data-k="b" style="right:24px;bottom:20px">▼</div>
+<div id="speed" class="t" style="top:14px;right:18px"></div>
+<div id="msg" class="t" style="top:45%;width:100%;text-align:center">Завантаження…</div>
+<script src="game.js"></script>
